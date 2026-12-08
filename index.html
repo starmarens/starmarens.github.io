@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technical Writing Portfolio | Robotics Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-primary': '#7aa2f7',
+                        'accent-secondary': '#bb9af7',
+                        'accent-dim': '#414868',
+                        'success': '#9ece6a',
+                        'error': '#f7768e',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +264,7 @@
                         <h3 class="text-xl font-bold mb-4 leading-tight text-white">${project.title}</h3>
                         <p class="text-gray-400 text-sm leading-relaxed flex-grow">${project.description}</p>
                         <div class="mt-8 pt-6 border-t border-[#414868]">
-                            <a href="${project.file_url}" target="_blank" class="inline-flex items-center text-accent-primary text-sm font-bold hover:text-accent-secondary transition-colors group">
+                            <a href="${project.file_url}" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-2 bg-accent-primary text-[#1a1b26] font-bold rounded-lg hover:bg-white transition-all group">
                                 View Full Project 
                                 <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>
