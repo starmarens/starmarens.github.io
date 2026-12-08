@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Writing Portfolio | Robotics Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #1a1b26;
+            --bg-surface: #1f2335;
+            --bg-card: #24283b;
+            --fg-main: #c0caf5;
+            --fg-muted: #565f89;
+            --accent-primary: #7aa2f7;
+            --accent-secondary: #bb9af7;
+            --accent-dim: #414868;
+            --success: #9ece6a;
+            --error: #f7768e;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--fg-main);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* High-tech Grid Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--accent-dim) 0.5px, transparent 0.5px),
+                linear-gradient(90deg, var(--accent-dim) 0.5px, transparent 0.5px);
+            background-size: 60px 60px;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        /* Ambient Glows */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 5% 5%, rgba(122, 162, 247, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 95% 95%, rgba(187, 154, 247, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .card { 
+            background-color: var(--bg-card); 
+            border: 1px solid var(--accent-dim);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .card:hover { 
+            transform: translateY(-10px) scale(1.01);
+            border-color: var(--accent-secondary);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background: var(--accent-primary);
+            border-radius: 2px;
+        }
+
+        .skill-pill {
+            background: rgba(65, 72, 104, 0.3);
+            border: 1px solid var(--accent-dim);
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--accent-secondary);
+            transition: all 0.3s ease;
+        }
+        .skill-pill:hover {
+            background: var(--accent-dim);
+            transform: translateY(-2px);
+            border-color: var(--accent-primary);
+        }
+
+        /* Case Study styling for reflections */
+        .case-study-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-surface));
+            border-left: 4px solid var(--accent-primary);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+        .success-box { border-top: 1px solid rgba(158, 206, 106, 0.2); }
+        .challenge-box { border-top: 1px solid rgba(247, 118, 142, 0.2); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-dim); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#1a1b26]/90 backdrop-blur-md border-b border-[#414868]">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-mono text-accent-primary font-bold tracking-tighter text-lg">PORTFOLIO_v2.3</span>
+            <ul class="flex gap-8 text-xs font-bold uppercase tracking-[0.2em]">
+                <li><a href="#projects" class="nav-link transition-colors">Projects</a></li>
+                <li><a href="#skills" class="nav-link transition-colors">Expertise</a></li>
+                <li><a href="#reflections" class="nav-link transition-colors">Reflections</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-48 pb-32 px-6 max-w-7xl mx-auto text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="font-mono text-accent-secondary mb-6 tracking-[0.4em] uppercase text-sm font-bold">// Engineering & Communication</p>
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-10 bg-clip-text text-transparent bg-gradient-to-b from-[#f8fafc] to-[#7aa2f7]">
+                Technical Communicator & Robotics Engineer.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed font-light max-w-2xl mx-auto">
+                Bridging the gap between <span class="text-accent-primary">complex robotics systems</span> and human-centric documentation.
+            </p>
+            <div class="mt-12 flex justify-center gap-6">
+                <a href="#projects" class="px-8 py-3 bg-accent-primary text-[#1a1b26] font-bold rounded-lg hover:bg-white transition-all">View Work</a>
+                <a href="#contact" class="px-8 py-3 border border-accent-dim font-bold rounded-lg hover:border-accent-secondary transition-all">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-40">
+
+        <!-- Section: Skills -->
+        <section id="skills">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold section-title">Technical Expertise</h2>
+                <p class="mt-4 text-gray-400">Specialized competencies in automation and technical communication.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+                <span class="skill-pill">ROS2 / ROS</span>
+                <span class="skill-pill">Python & C++</span>
+                <span class="skill-pill">LaTeX (IEEE)</span>
+                <span class="skill-pill">Technical Manuals</span>
+                <span class="skill-pill">CAD Documentation</span>
+                <span class="skill-pill">API Specification</span>
+                <span class="skill-pill">Markdown & DITA</span>
+                <span class="skill-pill">System Architecture</span>
+                <span class="skill-pill">Visual Communication</span>
+                <span class="skill-pill">Autonomous Systems</span>
+            </div>
+        </section>
+
+        <!-- Section: Writing Projects -->
+        <section id="projects">
+            <div class="mb-16 text-center">
+                <h2 class="text-3xl font-bold section-title">Writing Projects</h2>
+                <p class="mt-4 text-gray-400">A showcase of my core technical documentation and communication deliverables.</p>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Section: Reflections -->
+        <section id="reflections">
+            <div class="mb-16 text-center">
+                <h2 class="text-3xl font-bold section-title">Project Retrospectives</h2>
+                <p class="mt-4 text-gray-400">Analysis of technical communication workflows and problem-solving.</p>
+            </div>
+
+            <div id="reflections-container" class="space-y-12">
+                <!-- Injected by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-[#1a1b26] border-t border-[#414868] py-20 mt-40">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div>
+                <h4 class="text-accent-primary font-bold mb-2 uppercase tracking-widest text-sm">Get In Touch</h4>
+                <p class="text-gray-500">Available for collaboration in engineering & documentation.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-accent-primary hover:text-[#1a1b26] transition-all text-lg font-bold">Li</a>
+                <a href="#" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-accent-primary hover:text-[#1a1b26] transition-all text-lg font-bold">Gh</a>
+                <a href="#" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-accent-primary hover:text-[#1a1b26] transition-all text-lg font-bold">Em</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function loadPortfolio() {
+            try {
+                const response = await fetch('data/projects.json');
+                const projects = await response.json();
+                
+                const projectsGrid = document.getElementById('projects-grid');
+                const reflectionsContainer = document.getElementById('reflections-container');
+
+                projects.forEach(project => {
+                    // 1. Create Project Card
+                    const card = document.createElement('div');
+                    card.className = 'card border border-[#414868] p-8 rounded-2xl flex flex-col h-full';
+                    card.innerHTML = `
+                        <div class="mb-4 text-accent-secondary font-mono text-[10px] uppercase tracking-[0.3em]">${project.category}</div>
+                        <h3 class="text-xl font-bold mb-4 leading-tight text-white">${project.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed flex-grow">${project.description}</p>
+                        <div class="mt-8 pt-6 border-t border-[#414868]">
+                            <a href="${project.file_url}" target="_blank" class="inline-flex items-center text-accent-primary text-sm font-bold hover:text-accent-secondary transition-colors group">
+                                View Full Project 
+                                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    `;
+                    projectsGrid.appendChild(card);
+
+                    // 2. Create Reflection Item (Case Study style)
+                    const reflection = document.createElement('article');
+                    reflection.id = `ref-${project.id}`;
+                    reflection.className = 'case-study-card p-8 md:p-12 rounded-3xl shadow-2xl';
+                    
+                    let successesHtml = project.successes.map(s => `<li class="text-sm text-gray-300 flex items-start"><span class="text-success mr-2 mt-1">▹</span> ${s}</li>`).join('');
+                    let challengesHtml = project.challenges.map(c => `<li class="text-sm text-gray-300 flex items-start"><span class="text-error mr-2 mt-1">▹</span> ${c}</li>`).join('');
+
+                    reflection.innerHTML = `
+                        <div class="grid md:grid-cols-3 gap-12">
+                            <div class="md:col-span-1">
+                                <span class="text-accent-secondary font-mono text-xs uppercase tracking-widest block mb-2">${project.category}</span>
+                                <h3 class="text-3xl font-bold text-white mb-4">${project.title}</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">A retrospective on the technical communication workflows and problem-solving strategies used for this deliverable.</p>
+                            </div>
+                            <div class="md:col-span-2 grid md:grid-cols-2 gap-8">
+                                <div class="space-y-4">
+                                    <h4 class="text-success font-bold uppercase text-xs tracking-[0.2em] flex items-center">
+                                        Successes
+                                    </h4>
+                                    <ul class="space-y-3">${successesHtml}</ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h4 class="text-error font-bold uppercase text-xs tracking-[0.2em] flex items-center">
+                                        Challenges
+                                    </h4>
+                                    <ul class="space-y-3">${challengesHtml}</ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    reflectionsContainer.appendChild(reflection);
+                });
+            } catch (error) {
+                console.error('Error loading portfolio data:', error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadPortfolio);
+    </script>
+</body>
+</html>

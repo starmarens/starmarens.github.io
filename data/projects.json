@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "3D Printer User Manual",
+    "category": "Instructional Design",
+    "description": "A comprehensive user guide for the Ender-3 S1 Pro, covering assembly, calibration, and troubleshooting.",
+    "file_url": "assets/printer_manual.html",
+    "successes": [
+      "Created clear step-by-step visual instructions for complex hardware assembly.",
+      "Simplified technical jargon into accessible language for hobbyists."
+    ],
+    "challenges": [
+      "Translating mechanical tolerances into descriptive text without diagrams.",
+      "Ensuring consistent terminology across 40+ pages of documentation."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Cybersecurity for Small Business",
+    "category": "Presentation / Workshop",
+    "description": "A visual presentation designed to train non-technical small business owners on essential cybersecurity hygiene.",
+    "file_url": "assets/cyber_slides.html",
+    "successes": [
+      "Successfully simplified complex concepts like MFA and Phishing for a non-technical audience.",
+      "Designed high-impact visual aids that increased engagement during the workshop."
+    ],
+    "challenges": [
+      "Balancing depth of information with the limited attention span of business owners.",
+      "Creating engaging content without relying on overly technical diagrams."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Autonomous Ground Robot Report",
+    "category": "Technical Report",
+    "description": "An IEEE-formatted technical report detailing the implementation of SLAM and obstacle avoidance in an autonomous mobile robot.",
+    "file_url": "assets/robot_report.pdf",
+    "successes": [
+      "Applied rigorous IEEE formatting standards to professional-grade research.",
+      "Effectively communicated complex sensor fusion algorithms through technical prose."
+    ],
+    "challenges": [
+      "Summarizing dense mathematical algorithms into readable documentation.",
+      "Meeting strict page limits while maintaining depth of technical explanation."
+    ]
+  }
+]
