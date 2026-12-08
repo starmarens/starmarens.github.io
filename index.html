@@ -5,21 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technical Writing Portfolio | Robotics Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'accent-primary': '#7aa2f7',
-                        'accent-secondary': '#bb9af7',
-                        'accent-dim': '#414868',
-                        'success': '#9ece6a',
-                        'error': '#f7768e',
-                    }
-                }
+    
+        async function loadPortfolio() {
+            try {
+                const response = await fetch('data/projects.json');
+                const projects = await response.json();
+                
+                const projectsGrid = document.getElementById('projects-grid');
+                const reflectionsContainer = document.getElementById('reflections-container');
+                
+                let cardIndex = 0;
+                let refIndex = 0;
+
+                projects.forEach(project => {
+                    // 1. Create Project Card
+                    const card = document.createElement('div');
+                    card.className = 'card border border-[#414868] p-8 rounded-2xl flex flex-col h-full reveal';
+                    card.style.transitionDelay = `${cardIndex * 100}ms`;
+                    card.innerHTML = `
+                        <div class="mb-4 text-accent-secondary font-mono text-[10px] uppercase tracking-[0.3em]">${project.category}</div>
+                        <h3 class="text-xl font-bold mb-4 leading-tight text-white">${project.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed flex-grow">${project.description}</p>
+                        <div class="mt-8 pt-6 border-t border-[#414868]">
+                            <a href="${project.file_url}" target="_blank" class="inline-flex items-center justify-center w-full px-4 py-2 bg-accent-primary text-[#1a1b26] font-bold rounded-lg hover:bg-white transition-all group">
+                                View Full Project 
+                                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    `;
+                    projectsGrid.appendChild(card);
+                    cardIndex++;
+
+                    // 2. Create Reflection Item (Case Study style)
+                    const reflection = document.createElement('article');
+                    reflection.id = `ref-${project.id}`;
+                    reflection.className = 'case-study-card p-8 md:p-12 rounded-3xl shadow-2xl reveal';
+                    reflection.style.transitionDelay = `${refIndex * 100}ms`;
+                    
+                    let successesHtml = project.successes.map(s => `<li class="text-sm text-gray-300 flex items-start"><span class="text-success mr-2 mt-1">▹</span> ${s}</li>`).join('');
+                    let challengesHtml = project.challenges.map(c => `<li class="text-sm text-gray-300 flex items-start"><span class="text-error mr-2 mt-1">▹</span> ${c}</li>`).join('');
+
+                    reflection.innerHTML = `
+                        <div class="grid md:grid-cols-3 gap-12">
+                            <div class="md:col-span-1">
+                                <span class="text-accent-secondary font-mono text-xs uppercase tracking-widest block mb-2">${project.category}</span>
+                                <h3 class="text-3xl font-bold text-white mb-4">${project.title}</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">A retrospective on the technical communication workflows and problem-solving strategies used for this deliverable.</p>
+                            </div>
+                            <div class="md:col-span-2 grid md:grid-cols-2 gap-8">
+                                <div class="space-y-4">
+                                    <h4 class="text-success font-bold uppercase text-xs tracking-[0.2em] flex items-center">
+                                        Successes
+                                    </h4>
+                                    <ul class="space-y-3">${successesHtml}</ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h4 class="text-error font-bold uppercase text-xs tracking-[0.2em] flex items-center">
+                                        Challenges
+                                    </h4>
+                                    <ul class="space-y-3">${challengesHtml}</ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    reflectionsContainer.appendChild(reflection);
+                    refIndex++;
+                });
+            } catch (error) {
+                console.error('Error loading portfolio data:', error);
             }
         }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.addEventListener('DOMContentLoaded', loadPortfolio);
     </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -147,6 +216,17 @@
         .success-box { border-top: 1px solid rgba(158, 206, 106, 0.2); }
         .challenge-box { border-top: 1px solid rgba(247, 118, 142, 0.2); }
 
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
@@ -170,15 +250,15 @@
 
     <!-- Hero Section -->
     <header class="pt-48 pb-32 px-6 max-w-7xl mx-auto text-center">
-        <div class="max-w-4xl mx-auto">
-            <p class="font-mono text-accent-secondary mb-6 tracking-[0.4em] uppercase text-sm font-bold">// Engineering & Communication</p>
-            <h1 class="text-5xl md:text-8xl font-extrabold mb-10 bg-clip-text text-transparent bg-gradient-to-b from-[#f8fafc] to-[#7aa2f7]">
+        <div class="max-w-4xl mx-auto reveal">
+            <p class="font-mono text-accent-secondary mb-6 tracking-[0.4em] uppercase text-sm font-bold reveal">// Engineering & Communication</p>
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-10 bg-clip-text text-transparent bg-gradient-to-b from-[#f8fafc] to-[#7aa2f7] reveal">
                 Technical Communicator & Robotics Engineer.
             </h1>
-            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed font-light max-w-2xl mx-auto">
+            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed font-light max-w-2xl mx-auto reveal">
                 Bridging the gap between <span class="text-accent-primary">complex robotics systems</span> and human-centric documentation.
             </p>
-            <div class="mt-12 flex justify-center gap-6">
+            <div class="mt-12 flex justify-center gap-6 reveal">
                 <a href="#projects" class="px-8 py-3 bg-accent-primary text-[#1a1b26] font-bold rounded-lg hover:bg-white transition-all">View Work</a>
                 <a href="#contact" class="px-8 py-3 border border-accent-dim font-bold rounded-lg hover:border-accent-secondary transition-all">Get in Touch</a>
             </div>
@@ -188,12 +268,12 @@
     <main class="max-w-7xl mx-auto px-6 space-y-40">
 
         <!-- Section: Skills -->
-        <section id="skills">
+        <section id="skills" class="reveal">
             <div class="mb-12 text-center">
-                <h2 class="text-3xl font-bold section-title">Technical Expertise</h2>
-                <p class="mt-4 text-gray-400">Specialized competencies in automation and technical communication.</p>
+                <h2 class="text-3xl font-bold section-title reveal">Technical Expertise</h2>
+                <p class="mt-4 text-gray-400 reveal">Specialized competencies in automation and technical communication.</p>
             </div>
-            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto reveal">
                 <span class="skill-pill">ROS2 / ROS</span>
                 <span class="skill-pill">Python & C++</span>
                 <span class="skill-pill">LaTeX (IEEE)</span>
@@ -208,10 +288,10 @@
         </section>
 
         <!-- Section: Writing Projects -->
-        <section id="projects">
+        <section id="projects" class="reveal">
             <div class="mb-16 text-center">
-                <h2 class="text-3xl font-bold section-title">Writing Projects</h2>
-                <p class="mt-4 text-gray-400">A showcase of my core technical documentation and communication deliverables.</p>
+                <h2 class="text-3xl font-bold section-title reveal">Writing Projects</h2>
+                <p class="mt-4 text-gray-400 reveal">A showcase of my core technical documentation and communication deliverables.</p>
             </div>
 
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -220,10 +300,10 @@
         </section>
 
         <!-- Section: Reflections -->
-        <section id="reflections">
+        <section id="reflections" class="reveal">
             <div class="mb-16 text-center">
-                <h2 class="text-3xl font-bold section-title">Project Retrospectives</h2>
-                <p class="mt-4 text-gray-400">Analysis of technical communication workflows and problem-solving.</p>
+                <h2 class="text-3xl font-bold section-title reveal">Project Retrospectives</h2>
+                <p class="mt-4 text-gray-400 reveal">Analysis of technical communication workflows and problem-solving.</p>
             </div>
 
             <div id="reflections-container" class="space-y-12">
@@ -246,7 +326,7 @@
         </div>
     </footer>
 
-    <script>
+    
         async function loadPortfolio() {
             try {
                 const response = await fetch('data/projects.json');
@@ -254,11 +334,15 @@
                 
                 const projectsGrid = document.getElementById('projects-grid');
                 const reflectionsContainer = document.getElementById('reflections-container');
+                
+                let cardIndex = 0;
+                let refIndex = 0;
 
                 projects.forEach(project => {
                     // 1. Create Project Card
                     const card = document.createElement('div');
-                    card.className = 'card border border-[#414868] p-8 rounded-2xl flex flex-col h-full';
+                    card.className = 'card border border-[#414868] p-8 rounded-2xl flex flex-col h-full reveal';
+                    card.style.transitionDelay = `${cardIndex * 100}ms`;
                     card.innerHTML = `
                         <div class="mb-4 text-accent-secondary font-mono text-[10px] uppercase tracking-[0.3em]">${project.category}</div>
                         <h3 class="text-xl font-bold mb-4 leading-tight text-white">${project.title}</h3>
@@ -271,11 +355,13 @@
                         </div>
                     `;
                     projectsGrid.appendChild(card);
+                    cardIndex++;
 
                     // 2. Create Reflection Item (Case Study style)
                     const reflection = document.createElement('article');
                     reflection.id = `ref-${project.id}`;
-                    reflection.className = 'case-study-card p-8 md:p-12 rounded-3xl shadow-2xl';
+                    reflection.className = 'case-study-card p-8 md:p-12 rounded-3xl shadow-2xl reveal';
+                    reflection.style.transitionDelay = `${refIndex * 100}ms`;
                     
                     let successesHtml = project.successes.map(s => `<li class="text-sm text-gray-300 flex items-start"><span class="text-success mr-2 mt-1">▹</span> ${s}</li>`).join('');
                     let challengesHtml = project.challenges.map(c => `<li class="text-sm text-gray-300 flex items-start"><span class="text-error mr-2 mt-1">▹</span> ${c}</li>`).join('');
@@ -304,13 +390,25 @@
                         </div>
                     `;
                     reflectionsContainer.appendChild(reflection);
+                    refIndex++;
                 });
             } catch (error) {
                 console.error('Error loading portfolio data:', error);
             }
         }
 
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
         window.addEventListener('DOMContentLoaded', loadPortfolio);
     </script>
+
 </body>
 </html>
