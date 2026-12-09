@@ -142,7 +142,7 @@
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 bg-[#1a1b26]/90 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <span class="font-mono text-[var(--accent-primary)] font-bold tracking-tighter text-lg">PORTFOLIO_v2.3</span>
+            <span class="font-mono text-[var(--accent-primary)] font-bold tracking-tighter text-lg">PROJECT PORTFOLIO</span>
             
             <!-- Hamburger Button (visible on mobile only) -->
             <button id="menu-toggle" class="md:hidden text-[var(--accent-primary)] focus:outline-none z-50">
@@ -165,10 +165,10 @@
     <!-- Hero Section -->
     <header class="pt-48 pb-32 px-6 max-w-7xl mx-auto text-center">
         <div class="max-w-4xl mx-auto">
-            <p class="font-mono text-[var(--accent-secondary)] mb-6 tracking-[0.4em] uppercase text-sm font-bold">// Engineering & Communication</p>
-            <h1 class="text-5xl md:text-8xl font-extrabold mb-10 bg-clip-text text-transparent bg-gradient-to-b from-[#f8fafc] to-[#7aa2f7]">Technical Communicator & Robotics Engineer.</h1>
+            <p class="font-mono text-[var(--accent-secondary)] mb-6 tracking-[0.4em] uppercase text-sm font-bold">// Robotics Engineering</p>
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-10 bg-clip-text text-transparent bg-gradient-to-b from-[#f8fafc] to-[#7aa2f7]">John Phillips Project Portfolio</h1>
             <p class="text-xl md:text-2xl text-gray-400 leading-relaxed font-light max-w-2xl mx-auto">
-                Bridging the gap between <span class="text-[var(--accent-primary)]">complex robotics systems</span> and human-centric documentation.
+                Portfolio containing past and current projects<span class="text-[var(--accent-primary)]"></span>
             </p>
             <div class="mt-12 flex justify-center gap-6">
                 <a href="#projects" class="px-8 py-3 bg-[var(--accent-primary)] text-[#1a1b26] font-bold rounded-lg hover:bg-white transition-all">View Work</a>
@@ -198,15 +198,15 @@
         <section id="projects" class="reveal">
             <div class="mb-16 text-center reveal">
                 <h2 class="text-3xl font-bold section-title">Writing Projects</h2>
-                <p class="mt-4 text-gray-400">A showcase of my core technical documentation and communication deliverables.</p>
+                <p class="mt-4 text-gray-400">Showcase of my techincal documentation projects</p>
             </div>
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
         </section>
 
         <section id="reflections" class="reveal">
             <div class="mb-16 text-center reveal">
-                <h2 class="text-3xl font-bold section-title">Project Retrospectives</h2>
-                <p class="mt-4 text-gray-400">Analysis of technical communication workflows and problem-solving.</p>
+                <h2 class="text-3xl font-bold section-title">Project Successes and Challenges</h2>
+                <p class="mt-4 text-gray-400"></p>
             </div>
             <div id="reflections-container" class="space-y-12"></div>
         </section>
@@ -216,17 +216,17 @@
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
             <div>
                 <h4 class="text-[var(--accent-primary)] font-bold mb-2 uppercase tracking-widest text-sm">Get In Touch</h4>
-                <p class="text-gray-500">Available for collaboration in engineering & documentation.</p>
+                <p class="text-gray-500">Press the buttons for links to some of my contacts</p>
             </div>
             <div class="flex gap-6">
-                <a href="#" class="w-12 w-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">LinkedIn</a>
-                <a href="#" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">Github</a>
-                <a href="#" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">Email</a>
+                <a href="https://www.linkedin.com/in/john-phillips-41b57533b"_blank" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">LinkedIn</a>
+                <a href="https://github.com/starmarens"_blank" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">Github</a>
+                <a href="mailto:phillips85502@gmail.com" class="w-12 h-12 rounded-full bg-[#24283b] flex items-center justify-center hover:bg-[var(--accent-primary)] hover:text-[#1a1b26] transition-all text-sm font-bold">Email</a>
             </div>
         </div>
     </footer>
 
-                <script>
+                    <script>
         async function init() {
             try {
                 const response = await fetch('data/projects.json');
@@ -272,7 +272,7 @@
                                 <div class="md:col-span-1">
                                     <span class="text-[var(--accent-secondary)] font-mono text-xs uppercase tracking-widest block mb-2">${project.category}</span>
                                     <h3 class="text-3xl font-bold text-white mb-4">${project.title}</h3>
-                                    <p class="text-gray-400 text-sm leading-relaxed"></p>
+                                    <p class="text-gray-400 text-sm leading-relaxed">A retrospective on technical communication and problem-solving.</p>
                                 </div>
                                 <div class="md:col-span-2 grid md:grid-cols-2 gap-8">
                                     <div class="space-y-4">
