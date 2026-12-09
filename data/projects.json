@@ -1,47 +1,54 @@
-[
-  {
-    "id": 1,
-    "title": "3D Printer User Manual",
-    "category": "Instructional Design",
-    "description": "A comprehensive user guide for the Ender-3 S1 Pro, covering assembly, calibration, and troubleshooting.",
-    "file_url": "assets/3D_Printer_Manual.pdf",
-    "successes": [
-      "Created clear step-by-step visual instructions for complex hardware assembly.",
-      "Simplified technical jargon into accessible language for hobbyists."
-    ],
-    "challenges": [
-      "Translating mechanical tolerances into descriptive text without diagrams.",
-      "Ensuring consistent terminology across 40+ pages of documentation."
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Cybersecurity for Small Business",
-    "category": "Presentation / Workshop",
-    "description": "A visual presentation designed to train non-technical small business owners on essential cybersecurity hygiene.",
-    "file_url": "assets/P2_Tech_Writing.pdf",
-    "successes": [
-      "Successfully simplified complex concepts like MFA and Phishing for a non-technical audience.",
-      "Designed high-impact visual aids that increased engagement during the workshop."
-    ],
-    "challenges": [
-      "Balancing depth of information with the limited attention span of business owners.",
-      "Creating engaging content without relying on overly technical diagrams."
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Autonomous Ground Robot Report",
-    "category": "Technical Report",
-    "description": "An IEEE-formatted technical report detailing the implementation of SLAM and obstacle avoidance in an autonomous mobile robot.",
-    "file_url": "assets/project_3.pdf",
-    "successes": [
-      "Applied rigorous IEEE formatting standards to professional-grade research.",
-      "Effectively communicated complex sensor fusion algorithms through technical prose."
-    ],
-    "challenges": [
-      "Summarizing dense mathematical algorithms into readable documentation.",
-      "Meeting strict page limits while maintaining depth of technical explanation."
-    ]
-  }
-]
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "3D Printer User Manual",
+      "category": "Instructional Design",
+      "description": "manual documenting the step-by-step process of printing out any 3D model on a 3D printer. Includes descritpions of every part on the 3D printer and the OrcaSlicer slicing software",
+      "file_url": "assets/3D_Printer_Manual.pdf",
+      "successes": [
+        "Used a webpage format so it can be seen from anywhere on any device",
+        "Learned and described individaul settings inside the OrcaSlicer slicing software"
+      ],
+      "challenges": [
+        "Making descriptive images that can describe where to look to see certain parts on the printer or certain features in the software",
+        "Having correct formatting, so when viewed on a website the manual is still readable"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Slideshow on Various Securities for Small Businesses",
+      "category": "Slideshow",
+      "description": "Providing descritpiions and solutions to various security issues for small businesses. The three securites covered are cybersecurity, inventory, and competition security.",
+      "file_url": "assets/P2_Tech_Writing.pdf",
+      "successes": [
+        "Described how corporate level implementations of security can be implemented into small businesses",
+        "created visuals such as tables, spreadsheets, and diagrams to make information more readable on a slideshow",
+        "Interpereted information gained from interview with the owner of a small business (The Kitchen Store and More)"
+      ],
+      "challenges": [
+        "Organizing tasks for each group member involving different reasearch topics, visual creation, and budgeting",
+        "getting pricing for corporate level products into a pricing form for small businesses"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Autonomous Ground Vehiclae Technical Report",
+      "category": "Technical Report",
+      "description": "An IEEE-formatted technical report on information on autonomous ground vehicles.",
+      "file_url": "assets/project_3.pdf",
+      "successes": [
+        "Applied IEEE formatting standards to professional-grade research.",
+        "Researched current implementations of autonomous ground vehicles",
+        "Explained what an autonomous ground vehicle is and how it differs from standard factory autonomous mobile robots",
+        "Provided information on different sensors and algorithims used on autonomous ground vehicles",
+        "Learned how to use the typst markdown language to keep correct IEEE formatting"
+      ],
+      "challenges": [
+        "Keeping report in 'plain english', so that the informations is easy to read and understand ",
+        "Creating figures that provided extended understanding for readers"
+      ]
+    }
+  ],
+  "retrospectives": []
+}
